@@ -1,0 +1,45 @@
+<!DOCTYPE HTML5>
+<html>
+    <head>
+        <title> myTodo List</title>
+        <link rel="shortcut icon" href="https://e7.pngegg.com/pngimages/435/425/png-clipart-logo-circle-brand-font-circle-angle-text-thumbnail.png" type="image/x-icon">
+        <style>
+           
+        </style>
+    </head>
+    <body>
+        <h2>My ToDo List</h2>
+       
+            <form action="/add" method="post">
+                <input type="text" name="task" placeholder="Enter your Task" required>
+                <button type="submit"> ➕Add Task</button>
+            </form>
+           
+            <hr>
+
+
+
+
+            <h3>My Tasks</h3>
+            {% if tasks %}
+                <div>
+                    {% for task in tasks %}
+                        <div class="task-items">
+                            <form action="/update/{{ task[0] }}" method="post">
+                                <input type="text" name="new-task" value="{{ task[i] }}"  required>
+                                <button type="submit"> ♾️Update Task</button>
+                            </form>
+                            <div class="actions">
+                                <a href="/delete/{{ task[0] }}" class="delete-btn" onclick="return confirm('Are your sure want to delete this?')">🗑️delete</a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No tasks yet, Added above! </p>
+            {% endif %}
+
+
+    </body>
+</html>
+
